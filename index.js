@@ -1,10 +1,28 @@
-// 1. demonstrait use of setTimeout
+// 1. I want to demonstrait how arguments are passed to setTimeOut.
+// The main point to emphasis is that calling function directly like
+// setTimeout(greet("Irakli"), 2000) is a problem as fn is called immediately.
+//
+// 1.1. demonstrait use of setTimeout
 
-// I have to uncomment the following
+// uncomment the following. show the simple useage of setTimeout
+// -----------------
+// console.log("first log");
+//
+// const delay = () => {
+//   console.log("delayed log");
+// };
+// setTimeout(delay, 2000);
+// -----------------
+//
+// 1.2 pass arguments to callback of setTImeout, added as third argument.
+//
+// -----------------
 
 console.log("first log");
 
-const delay = () => {
-  console.log("delayed log");
+const greet = (name) => {
+  console.log(`Hello ${name}`);
 };
-setTimeout(delay, 2000);
+setTimeout(greet, 2000, "Irakli");
+
+// -----------------

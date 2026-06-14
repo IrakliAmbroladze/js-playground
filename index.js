@@ -64,12 +64,89 @@
 // returned an empty fn from greet.
 //
 // -----------------
-console.log("first log");
+// console.log("first log");
+//
+// const greet = (name) => {
+//   console.log(`Hello ${name}`);
+//   return () => {};
+// };
+// setTimeout(greet("Irakli"), 2000);
 
-const greet = (name) => {
-  console.log(`Hello ${name}`);
-  return () => {};
+// -----------------
+//
+// 2. This topic is about error handling at different chain point.
+// I mean that we can use catch not only at the end of the chain
+// but in the middle as well, that gives us possibility to recover chain
+// in the process and not to terminate it.
+//I show two examples below for the case when the fetching resolves, and when it rejects.
+//If fn resolves we use the fetched data, if it rejects, we use default data.
+//
+//
+//e.x 2.1 has an error but is good to show why is it caused. when i created fetchResolvedUser
+//and fetchRejectedUser , I assigned to them new Promise and forgot that Promise is an object
+//and fetchRejectedUser() would of course cause an error. lets see it. I have to run node index.js
+//to see the error "TypeError: fetchResolvedUser is not a function"
+//correct version will be ex.2.2
+
+//ex.2.1
+// -----------------
+//
+//
+// const defaultUser = {
+//   name: "Default user",
+// };
+//
+// const renderUser = (user) => {
+//   console.log(`This is ${user.name}`);
+// };
+//
+// const fetchResolvedUser = new Promise((resolve) => {
+//   resolve({ name: "Resolved user" });
+// });
+//
+// const fetchRejectedUser = new Promise((_, reject) => {
+//   reject();
+// });
+//
+// fetchResolvedUser()
+//   .catch(() => defaultUser) // recover here — chain continues
+//   .then((user) => renderUser(user));
+//
+// fetchRejectedUser()
+//   .catch(() => defaultUser) // recover here — chain continues
+//   .then((user) => renderUser(user));
+// -----------------
+//
+//
+// I have created functions that return Promise and this is correct approach
+//
+// ex.2.2
+//
+// -----------------
+const defaultUser = {
+  name: "Default user",
 };
-setTimeout(greet("Irakli"), 2000);
 
+const renderUser = (user) => {
+  console.log(`This is ${user.name}`);
+};
+
+const fetchResolvedUser = () => {
+  return new Promise((resolve) => {
+    resolve({ name: "Resolved user" });
+  });
+};
+const fetchRejectedUser = () => {
+  return new Promise((_, reject) => {
+    reject();
+  });
+};
+
+fetchResolvedUser()
+  .catch(() => defaultUser) // recover here — chain continues
+  .then((user) => renderUser(user));
+
+fetchRejectedUser()
+  .catch(() => defaultUser) // recover here — chain continues
+  .then((user) => renderUser(user));
 // -----------------

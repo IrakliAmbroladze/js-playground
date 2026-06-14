@@ -18,11 +18,24 @@
 //
 // -----------------
 
+// console.log("first log");
+//
+// const greet = (name) => {
+//   console.log(`Hello ${name}`);
+// };
+// setTimeout(greet, 2000, "Irakli");
+
+// -----------------
+//
+// // 1.3 I can pass several arguments
+//
+// -----------------
+
 console.log("first log");
 
-const greet = (name) => {
-  console.log(`Hello ${name}`);
+const greet = (name, lastName) => {
+  console.log(`Hello ${name} ${lastName}`);
 };
-setTimeout(greet, 2000, "Irakli");
+setTimeout(greet, 2000, "Irakli", "Ambroladze");
 
 // -----------------
